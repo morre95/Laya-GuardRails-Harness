@@ -1,5 +1,7 @@
 # Tasks
 
+Återupptagning efter WS-06/07: [handover.md](handover.md) (2026-11-09).
+
 - [x] Inspect configured checkpoint, original export and baseline tests.
 - [x] Validate data and isolate training, selection and calibration.
 - [x] Build and audit versioned scenario curriculum and disjoint splits.
