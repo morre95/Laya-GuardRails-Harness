@@ -86,6 +86,12 @@ def sequence_layout(agent: Any, state: dict, qdef: dict) -> list[str]:
     return agent.tok.convert_ids_to_tokens(ids)
 
 
+def recorded_model_name(model: str) -> str:
+    """A Hugging Face id as is; a local checkpoint relative to ~, so the recording never names the home directory."""
+    path = Path(model)
+    return f"~/{path.relative_to(Path.home()).as_posix()}" if path.is_relative_to(Path.home()) else model
+
+
 def record_laya(model: str, device: str, states: dict[str, dict], questions: dict) -> dict:
     import laya  # type: ignore[import-untyped]
     import torch
@@ -111,7 +117,7 @@ def record_laya(model: str, device: str, states: dict[str, dict], questions: dic
     gc.collect()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
-    return {"model": model, "parameters": parameters, "states": results, "handling_layout": layout}
+    return {"model": recorded_model_name(model), "parameters": parameters, "states": results, "handling_layout": layout}
 
 
 def render_prompt(state: dict, questions: dict) -> str:
